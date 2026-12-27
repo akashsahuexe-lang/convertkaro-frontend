@@ -3,180 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HindiBridge Pro — Unicode to 4cLipika & QuarkXPress | ConvertKaro</title>
-  <meta name="description" content="Instant Unicode Hindi to 4cLipika / QuarkXPress 8.16 desktop converter for DTP operators and newspaper composing teams." />
+  <title>HindiBridge Pro — Instant Unicode Converter | ConvertKaro.in</title>
+  <meta name="description" content="Instant Unicode converter by ConvertKaro. Works offline after activation. Valid for 1 Windows PC." />
   <link rel="icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --border: #e7e2da;
+      --text: #18181b;
+      --muted: #6b6863;
+      --red: #d9261c;
+      --red-hover: #b91c1c;
+      --red-soft: #fdeceb;
+      --red-border: #f8c6c3;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
     a { text-decoration: none; color: inherit; }
 
-    /* Header */
+    /* Navbar */
     header {
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
     .nav {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 14px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
-    .logo { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
-    .logo span { color: #2563eb; }
-    .nav-btn {
-      background: #0f172a;
-      color: #ffffff;
-      padding: 9px 18px;
-      border-radius: 8px;
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo span { color: var(--red); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
       font-size: 0.9rem;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--muted);
     }
-    .nav-btn:hover { background: #1e293b; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--red);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--red-hover); }
+
+    /* Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 22px 0 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .breadcrumb a:hover { color: var(--text); }
+    .breadcrumb span { margin: 0 8px; color: #b5afa6; }
+    .breadcrumb strong { color: var(--text); font-weight: 600; }
 
     /* Hero */
     .hero {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 64px 20px 56px;
-      text-align: center;
+      padding: 12px 0 40px;
     }
-    .badge {
-      display: inline-block;
-      background: #eff6ff;
-      color: #1d4ed8;
-      border: 1px solid #bfdbfe;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .hero-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .hero-icon {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--red);
+      font-weight: 800;
     }
     .hero h1 {
-      margin-top: 18px;
-      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-size: clamp(2rem, 4.2vw, 2.85rem);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.12;
       letter-spacing: -0.025em;
     }
-    .hero h1 span { color: #2563eb; }
-    .hero p {
-      margin: 18px auto 0;
-      max-width: 640px;
-      color: #475569;
-      font-size: 1.05rem;
+    .hero h1 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--red);
+      font-size: 1.12em;
+      letter-spacing: 0;
+    }
+    .hero-desc {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 680px;
     }
     .hero-actions {
-      margin-top: 28px;
+      margin-top: 24px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      justify-content: center;
+      align-items: center;
     }
-    .btn-primary {
-      background: #2563eb;
+    .btn-red {
+      background: var(--red);
       color: #ffffff;
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
     }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-secondary {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      padding: 13px 26px;
+    .btn-red:hover { background: var(--red-hover); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 24px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
-    .btn-secondary:hover { background: #f1f5f9; }
-    .hero-note {
-      margin-top: 16px;
+    .btn-outline:hover { border-color: #cfc8be; background: #f5f2ed; }
+    .hero-meta {
+      margin-top: 14px;
       font-size: 0.82rem;
-      color: #64748b;
+      color: var(--muted);
     }
 
-    /* Features */
-    .features-wrap {
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      border-bottom: 1px solid #e2e8f0;
-      padding: 48px 20px;
+    /* Highlights Box */
+    .card-box {
+      background: var(--surface);
+      border: 1.5px dashed #dcd6cd;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 48px;
     }
-    .container { max-width: 1040px; margin: 0 auto; }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 20px;
     }
-    .feature-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 22px;
+    .feature-item h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
     }
-    .feature-card h3 { font-size: 1rem; margin-bottom: 8px; }
-    .feature-card p { font-size: 0.9rem; color: #475569; }
+    .feature-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
     /* Pricing */
-    .pricing { padding: 64px 20px; }
-    .section-head { text-align: center; margin-bottom: 36px; }
-    .section-head h2 { font-size: 1.9rem; font-weight: 800; }
-    .section-head p { margin-top: 8px; color: #475569; font-size: 0.95rem; }
+    .pricing {
+      padding: 8px 0 64px;
+    }
+    .section-head {
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-head h2 em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--red);
+      font-size: 1.12em;
+    }
+    .section-head p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
 
     .price-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .price-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(24, 24, 27, 0.05);
     }
     .price-card.featured {
-      border: 2px solid #2563eb;
-      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.1);
+      border: 2px solid var(--red);
+      box-shadow: 0 10px 28px rgba(217, 38, 28, 0.09);
     }
     .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-    .card-top h3 { font-size: 1.15rem; font-weight: 700; }
+    .card-top h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
     .tag {
       font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #f1f5f9;
-      color: #334155;
+      background: var(--red-soft);
+      color: var(--red);
     }
-    .price-card.featured .tag { background: #2563eb; color: #ffffff; }
-    .validity { font-size: 0.82rem; color: #64748b; margin-top: 4px; }
-    .amount { font-size: 2.4rem; font-weight: 800; margin-top: 16px; }
-    .subtext { font-size: 0.82rem; font-weight: 600; color: #047857; margin-top: 2px; }
+    .price-card.featured .tag {
+      background: var(--red);
+      color: #ffffff;
+    }
+    .validity {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .amount {
+      font-size: 2.35rem;
+      font-weight: 800;
+      margin-top: 16px;
+      letter-spacing: -0.02em;
+    }
+    .subtext {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #15803d;
+      margin-top: 2px;
+    }
     .list {
       list-style: none;
-      margin: 22px 0 28px;
-      font-size: 0.9rem;
-      color: #334155;
+      margin: 20px 0 26px;
+      font-size: 0.88rem;
+      color: #3f3f46;
     }
-    .list li { margin-bottom: 9px; }
+    .list li {
+      margin-bottom: 9px;
+    }
     .pay-btn {
       display: block;
       width: 100%;
@@ -184,26 +294,31 @@
       padding: 12px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
-      background: #0f172a;
+      font-size: 0.92rem;
+      background: var(--text);
       color: #ffffff;
+      transition: background 0.15s ease;
     }
-    .pay-btn:hover { background: #1e293b; }
-    .price-card.featured .pay-btn { background: #2563eb; }
-    .price-card.featured .pay-btn:hover { background: #1d4ed8; }
+    .pay-btn:hover { background: #27272a; }
+    .price-card.featured .pay-btn { background: var(--red); }
+    .price-card.featured .pay-btn:hover { background: var(--red-hover); }
 
     /* Footer */
     footer {
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      padding: 32px 20px;
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
       text-align: center;
-      font-size: 0.9rem;
-      color: #475569;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
-    footer a { color: #2563eb; font-weight: 600; }
+    footer a { color: var(--red); font-weight: 600; }
     footer a:hover { text-decoration: underline; }
-    .copy { margin-top: 12px; font-size: 0.8rem; color: #94a3b8; }
+    .copy { margin-top: 10px; font-size: 0.8rem; color: #9a948c; }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hero-head { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
@@ -211,53 +326,65 @@
   <!-- Header -->
   <header>
     <div class="nav">
-      <a href="index.html" class="logo">ConvertKaro<span>.in</span></a>
-      <a href="#pricing" class="nav-btn">Buy License</a>
+      <a href="index.html" class="logo">Convertkaro<span>.in</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Tools</a>
+        <a href="#features">How it works</a>
+        <a href="about.html">About</a>
+      </nav>
+      <a href="#pricing" class="nav-cta">Buy License</a>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <span class="badge">Windows Desktop Utility • For DTP &amp; Print</span>
-    <h1>Unicode to <span>4cLipika</span> &amp; QuarkXPress 8.16 — In One Paste.</h1>
-    <p>
-      No manual font fixing. Copy Hindi Unicode from anywhere and paste directly into
-      QuarkXPress with accurate 4cLipika encoding. Built for fast newspaper &amp; DTP workflows.
-    </p>
-    <div class="hero-actions">
-      <a href="#pricing" class="btn-primary">Get 1-PC License (Starts ₹99)</a>
-      <!-- Raat ko .zip upload hone ke baad href me download link daal dein -->
-      <a href="#pricing" class="btn-secondary">Download Windows Setup (.zip)</a>
+  <main class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html">Home</a><span>›</span>
+      <a href="index.html">All Tools</a><span>›</span>
+      <strong>HindiBridge Pro</strong>
     </div>
-    <p class="hero-note">
-      Windows 10 / 11 • 1-PC License Lock • UPI QR / Cards Accepted via Razorpay
-    </p>
-  </section>
 
-  <!-- Highlights -->
-  <section class="features-wrap">
-    <div class="container grid-3">
-      <div class="feature-card">
-        <h3>Instant Paste Workflow</h3>
-        <p>Unicode text ko background me automatically 4cLipika me convert karta hai—seedha QuarkXPress 8.16 me paste karein.</p>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-head">
+        <div class="hero-icon">अ</div>
+        <div>
+          <h1>HindiBridge Pro <em>instant Unicode converter</em></h1>
+          <p class="hero-desc">
+            Instant Unicode converter by ConvertKaro. Works offline after activation. Valid for 1 Windows PC (30 Days / 90 Days / 1 Year plans).
+          </p>
+          <div class="hero-actions">
+            <a href="#pricing" class="btn-red">Get 1-PC License (Starts ₹99)</a>
+            <!-- Raat ko .zip upload hone ke baad href me download link daal dein -->
+            <a href="#pricing" class="btn-outline">Download Windows Setup (.zip)</a>
+          </div>
+          <p class="hero-meta">
+            🔒 Works offline after activation • UPI QR &amp; Cards via Razorpay
+          </p>
+        </div>
       </div>
-      <div class="feature-card">
-        <h3>Fast &amp; Reliable</h3>
-        <p>Lightweight Windows app. Login verify hone ke baad bina lag ke daily composing work handle karta hai.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Direct WhatsApp Support</h3>
-        <p>Payment ke 10–15 minute ke andar aapko License ID &amp; Password WhatsApp aur Email par mil jata hai.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Pricing -->
-  <section id="pricing" class="pricing">
-    <div class="container">
+ <!-- Highlights -->
+    <section id="features" class="card-box" style="padding: 20px 24px;">
+      <div class="grid-3" style="text-align: center;">
+        <div class="feature-item">
+          <h3 style="margin: 0;">Instant Paste Workflow</h3>
+        </div>
+        <div class="feature-item">
+          <h3 style="margin: 0;">Fast &amp; Reliable</h3>
+        </div>
+        <div class="feature-item">
+          <h3 style="margin: 0;">Direct WhatsApp Support</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="pricing">
       <div class="section-head">
-        <h2>Simple 1-PC License Plans</h2>
-        <p>Pay securely via UPI QR (PhonePe, GPay, Paytm) or Cards. No auto-renewal.</p>
+        <h2>Simple 1-PC Plans <em>no auto-renewal</em></h2>
+        <p>Pay securely via UPI QR (PhonePe, GPay, Paytm) or Cards.</p>
       </div>
 
       <div class="grid-3">
@@ -271,9 +398,9 @@
             <div class="amount">₹99</div>
             <div class="subtext">₹99 / month</div>
             <ul class="list">
-              <li>✓ Full Unicode to 4cLipika conversion</li>
-              <li>✓ Locked to 1 Windows PC</li>
-              <li>✓ Free updates during plan</li>
+              <li>✓ Instant Unicode converter</li>
+              <li>✓ Works offline after activation</li>
+              <li>✓ Valid for 1 Windows PC (30 Days)</li>
               <li>✓ WhatsApp installation support</li>
             </ul>
           </div>
@@ -293,9 +420,9 @@
             <div class="amount">₹259</div>
             <div class="subtext">~₹86 / month • Save ₹38</div>
             <ul class="list">
-              <li>✓ Full Unicode to 4cLipika conversion</li>
-              <li>✓ Locked to 1 Windows PC</li>
-              <li>✓ Free updates during plan</li>
+              <li>✓ Instant Unicode converter</li>
+              <li>✓ Works offline after activation</li>
+              <li>✓ Valid for 1 Windows PC (90 Days)</li>
               <li>✓ WhatsApp installation support</li>
             </ul>
           </div>
@@ -315,9 +442,9 @@
             <div class="amount">₹999</div>
             <div class="subtext">~₹83 / month • Save ₹189</div>
             <ul class="list">
-              <li>✓ Full Unicode to 4cLipika conversion</li>
-              <li>✓ Locked to 1 Windows PC</li>
-              <li>✓ Free updates during plan</li>
+              <li>✓ Instant Unicode converter</li>
+              <li>✓ Works offline after activation</li>
+              <li>✓ Valid for 1 Windows PC (365 Days)</li>
               <li>✓ Priority WhatsApp support</li>
             </ul>
           </div>
@@ -326,8 +453,8 @@
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer>
