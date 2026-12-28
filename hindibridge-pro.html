@@ -71,11 +71,18 @@
       border: 1px solid var(--border);
       padding: 8px 16px;
       border-radius: 9px;
+      font-family: inherit;
       font-size: 0.85rem;
       font-weight: 600;
+      cursor: pointer;
+      appearance: none;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     .nav-download:hover { border-color: #cfc8be; background: #f5f2ed; }
+    .nav-download:focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 2px;
+    }
 
     /* Main Container */
     main {
@@ -255,10 +262,168 @@
     footer a { color: var(--red); font-weight: 600; }
     footer a:hover { text-decoration: underline; }
 
+    /* Download Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(24, 24, 27, 0.18);
+    }
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+    .modal-header h2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .modal-close {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 1.35rem;
+      line-height: 1;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .modal-close:hover {
+      background: #f5f2ed;
+      color: var(--text);
+    }
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fafaf9;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--red);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--red-soft);
+    }
+    .modal-submit {
+      width: 100%;
+      padding: 11px 14px;
+      margin-top: 4px;
+      border: none;
+      border-radius: 10px;
+      background: var(--red);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .modal-submit:hover:not(:disabled) { background: var(--red-hover); }
+    .modal-submit:disabled {
+      opacity: 0.68;
+      cursor: not-allowed;
+    }
+    .modal-status {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .modal-status.loading {
+      display: block;
+      background: #f5f2ed;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .modal-status.error {
+      display: block;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+    .modal-status.success {
+      display: block;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+    }
+    .modal-fallback {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .modal-fallback[hidden] { display: none; }
+    .modal-fallback a {
+      color: var(--red);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .modal-hint {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .modal-hint strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
     @media (max-width: 760px) {
       .nav-links { display: none; }
       .hero { flex-direction: column; gap: 12px; }
       .pricing-grid { grid-template-columns: 1fr; }
+      .modal-card { padding: 20px; }
     }
   </style>
 </head>
@@ -272,8 +437,7 @@
         <a href="index.html">Tools</a>
         <a href="about.html">About</a>
       </nav>
-      <!-- Raat ko .zip upload hone ke baad href me download link daal dein -->
-      <a href="#pricing" class="nav-download">Download Setup (.zip)</a>
+      <button type="button" class="nav-download" id="openDownloadModalBtn">Download Setup (.zip)</button>
     </div>
   </header>
 
@@ -364,6 +528,263 @@
     Email: <a href="mailto:support@convertkaro.in">support@convertkaro.in</a> •
     © 2026 ConvertKaro.in
   </footer>
+
+  <!-- Login-Gated Download Modal -->
+  <div
+    class="modal-backdrop"
+    id="downloadModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="downloadModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="downloadModalTitle">Download HindiBridge Pro (.zip)</h2>
+        <button type="button" class="modal-close" id="closeDownloadModalBtn" aria-label="Close download modal">&times;</button>
+      </div>
+      <p class="modal-subtitle">
+        Sign in with your active HindiBridge Pro User ID and password to download v12.1.
+      </p>
+
+      <form id="downloadForm" novalidate>
+        <div class="form-group">
+          <label for="downloadUserId">User ID / Email</label>
+          <input
+            type="text"
+            id="downloadUserId"
+            name="user_id"
+            autocomplete="username"
+            placeholder="e.g. your@email.com"
+            maxlength="120"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="downloadPassword">Password</label>
+          <input
+            type="password"
+            id="downloadPassword"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            maxlength="128"
+            required
+          />
+        </div>
+        <button type="submit" class="modal-submit" id="downloadSubmitBtn">Verify &amp; Download</button>
+      </form>
+
+      <div class="modal-status" id="downloadStatus" role="status" aria-live="polite"></div>
+
+      <p class="modal-fallback" id="downloadFallbackWrap" hidden>
+        Download didn't start automatically?
+        <a id="downloadFallbackLink" href="#" rel="noopener noreferrer" download="">Click here to download</a>
+      </p>
+
+      <p class="modal-hint">
+        After download, extract the ZIP file and run <strong>HindiBridgePro_Setup_v12.1.exe</strong>.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const API_DOWNLOAD_URL = "https://hindibridge-api.onrender.com/api/download-link";
+      const REQUEST_TIMEOUT_MS = 70000;
+
+      const openBtn = document.getElementById("openDownloadModalBtn");
+      const closeBtn = document.getElementById("closeDownloadModalBtn");
+      const backdrop = document.getElementById("downloadModalBackdrop");
+      const form = document.getElementById("downloadForm");
+      const userIdInput = document.getElementById("downloadUserId");
+      const passwordInput = document.getElementById("downloadPassword");
+      const submitBtn = document.getElementById("downloadSubmitBtn");
+      const statusBox = document.getElementById("downloadStatus");
+      const fallbackWrap = document.getElementById("downloadFallbackWrap");
+      const fallbackLink = document.getElementById("downloadFallbackLink");
+
+      let activeController = null;
+
+      function showStatus(message, type) {
+        statusBox.textContent = message;
+        statusBox.className = "modal-status " + type;
+      }
+
+      function clearStatus() {
+        statusBox.textContent = "";
+        statusBox.className = "modal-status";
+        fallbackWrap.hidden = true;
+        fallbackLink.setAttribute("href", "#");
+      }
+
+      function setLoading(isLoading) {
+        submitBtn.disabled = isLoading;
+        submitBtn.textContent = isLoading ? "Verifying..." : "Verify & Download";
+      }
+
+      function isSafeDownloadUrl(url) {
+        try {
+          const parsed = new URL(url);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function triggerDownload(url) {
+        const anchor = document.createElement("a");
+        anchor.href = url;
+        anchor.setAttribute("download", "");
+        anchor.rel = "noopener noreferrer";
+        anchor.style.display = "none";
+        document.body.appendChild(anchor);
+        anchor.click();
+        setTimeout(function () {
+          anchor.remove();
+        }, 1000);
+      }
+
+      function openModal() {
+        clearStatus();
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setTimeout(function () {
+          userIdInput.focus();
+        }, 20);
+      }
+
+      function closeModal() {
+        if (activeController) {
+          const controllerToAbort = activeController;
+          activeController = null;
+          controllerToAbort.abort();
+        }
+        setLoading(false);
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+
+      backdrop.addEventListener("click", function (event) {
+        if (event.target === backdrop) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && backdrop.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        clearStatus();
+
+        const userId = userIdInput.value.trim();
+        const password = passwordInput.value;
+
+        if (!userId) {
+          showStatus("Please enter your User ID.", "error");
+          userIdInput.focus();
+          return;
+        }
+        if (!password) {
+          showStatus("Please enter your password.", "error");
+          passwordInput.focus();
+          return;
+        }
+
+        if (activeController) {
+          activeController.abort();
+        }
+
+        const controller = new AbortController();
+        let timedOut = false;
+        activeController = controller;
+
+        const timeoutId = setTimeout(function () {
+          timedOut = true;
+          controller.abort();
+        }, REQUEST_TIMEOUT_MS);
+
+        setLoading(true);
+        showStatus("Verifying license... (first request may take ~30–60 sec if the server is waking up.)", "loading");
+
+        try {
+          const response = await fetch(API_DOWNLOAD_URL, {
+            method: "POST",
+            credentials: "omit",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              user_id: userId,
+              password: password
+            }),
+            signal: controller.signal
+          });
+
+          let data = null;
+          try {
+            data = await response.json();
+          } catch (_) {
+            data = null;
+          }
+
+          if (activeController !== controller) return;
+
+          if (!response.ok) {
+            let errorMessage = "Unable to verify license. Please check your details and try again.";
+            if (data && typeof data.detail === "string" && data.detail.trim()) {
+              errorMessage = data.detail;
+            } else if (response.status === 401) {
+              errorMessage = "Invalid User ID or password.";
+            } else if (response.status === 403) {
+              errorMessage = "Your account is blocked or subscription has expired.";
+            } else if (response.status >= 500) {
+              errorMessage = "Server error while preparing download link. Please contact support.";
+            }
+            showStatus(errorMessage, "error");
+            return;
+          }
+
+          const downloadUrl = data && typeof data.download_url === "string" ? data.download_url.trim() : "";
+          if (!downloadUrl || !isSafeDownloadUrl(downloadUrl)) {
+            showStatus("Server returned an invalid download link. Please contact support.", "error");
+            return;
+          }
+
+          passwordInput.value = "";
+          fallbackLink.setAttribute("href", downloadUrl);
+          fallbackLink.setAttribute("download", "");
+          fallbackWrap.hidden = false;
+          showStatus("Verified! Your download has started.", "success");
+          triggerDownload(downloadUrl);
+        } catch (err) {
+          if (activeController !== controller) return;
+          if (err && err.name === "AbortError" && timedOut) {
+            showStatus("Server took too long to respond while waking up. Please try again in a moment.", "error");
+          } else if (err && err.name !== "AbortError") {
+            showStatus("Could not reach the server. Please check your internet connection and try again.", "error");
+          }
+        } finally {
+          clearTimeout(timeoutId);
+          if (activeController === controller) {
+            activeController = null;
+            setLoading(false);
+          }
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
